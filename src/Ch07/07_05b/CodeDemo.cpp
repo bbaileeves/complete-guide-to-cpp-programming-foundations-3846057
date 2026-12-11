@@ -74,17 +74,27 @@ int main(){
     Inventory myInventory(5); 
     
     // Add 5 items
+    myInventory.addItem("bread");
+    myInventory.addItem("bread");
+    myInventory.addItem("shield");
+    myInventory.addItem("sword");
+    myInventory.addItem("health potion");
+
 
     // Display current inventory
     myInventory.displayInventory(); 
 
     // Try to add another item when inventory is full
+    myInventory.addItem("garlic");
 
     // Remove an item
+    myInventory.removeItem("bread");
 
     // Display the item count
+    std::cout << "the inventory contains " << myInventory.getItemCount() << " items" <<std::endl;
 
     // Access item by index
+    std::cout << "Item at index 3: " << myInventory.getItem(3)<< std::endl;
 
     // Display final state of inventory
     myInventory.displayInventory();
