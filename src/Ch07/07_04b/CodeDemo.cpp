@@ -10,14 +10,12 @@
 class Inventory{
 public:
     // Default Constructor
-    Inventory(){
-        capacity = 10;
+    Inventory(): capacity(10){ //the : capacity(10) is the equivalent of doing capacity = 10 for the first line. you can define values for multiple variables at this point.
         items = new std::vector<std::string>();
     }
 
     // Overloaded Constructor
-    Inventory(int capacity){
-        this->capacity = capacity;
+    Inventory(int capacity_i): capacity(capacity_i){
         items = new std::vector<std::string>();
     }
 
