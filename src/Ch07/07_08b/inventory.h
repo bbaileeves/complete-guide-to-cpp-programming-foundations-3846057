@@ -19,14 +19,15 @@ public:
     // Destructor
     ~Inventory();
 
-    // Add item to inventory
-    void addItem(const std::string& item);
+    // Add item to inventory as an operator
+    Inventory& operator+=(const std::string& item);
 
-    // Remove item from inventory
-    void removeItem(const std::string& item);
 
-    // Access item by index
-    std::string getItem(int index) const;
+    // Remove item from inventory as an operator
+    Inventory& operator-=(const std::string& item);
+
+    // Access item by index as an operator
+    std::string operator[](int index) const;
 
     // Get number of items in the inventory
     int getItemCount() const;
