@@ -23,10 +23,27 @@ enum class Operation{
     REMOVE_BACK
 };
 
+
+
 deque<pair<string, int>> ManagePetSchedule(const deque<pair<string, int>>& initialActivities, const vector<pair<Operation, pair<string, int>>>& operations){
     deque<pair<string, int>> schedule;
-
-    // Write your code here.
+    schedule = initialActivities;
+    for (auto i : operations){
+        switch (i.first){
+            case Operation::ADD_FRONT:
+                schedule.push_front(i.second);
+                break;
+            case Operation::ADD_BACK:
+                schedule.push_back(i.second);
+                break;
+            case Operation::REMOVE_FRONT:
+                schedule.pop_front();
+                break;
+            case Operation::REMOVE_BACK:
+                schedule.pop_back();
+                break;
+        }
+    }
 
     return schedule;
 }
